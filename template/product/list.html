@@ -1,0 +1,29 @@
+{% extends "layout/index.html" %}
+
+{% block title %} Products {% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-3">
+    <h1>Products</h1>
+    <hr>
+    <div class="row">
+        {% for product in products %}
+        <div class="col p-3  text-white">
+            <div class="card" style="width:400px">
+                <img class="card-img-top" src="{{product.product_image.url}}" alt="Card image" height="250px">
+                <div class="card-body">
+                    <h4 class="card-title">{{product.name}}</h4>
+                    <p class="card-text">{{product.description}}</p>
+                    <p class="card-text">
+                        <span class="text-danger text-decoration-line-through p-2">Rs {{product.original_price}}</span>
+                        <span class=" p-2">Rs {{product.sell_price}}</span>
+                    </p>
+                    <a href="/shop/product-details/{{product.id}}/" class="btn btn-primary">Details</a>
+                </div>
+            </div>
+
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "layout/index.html" %}
+
+{% block title %} Registeration form {% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-3">
+    <h1>Carts</h1>
+    <hr>            
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Image</th>
+          <th>Product name</th>
+          <th>Price</th>
+          <th>Quntity</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for cart in carts %}
+        <tr>
+          <td><img src="{{cart.product.product_image.url}}" alt="" width="100px"></td>
+          <td>{{cart.product.name}}</td>
+          <td>{{cart.product.sell_price}}</td>
+          <td>{{cart.product_qty}}</td>
+          <td>{{cart.total_cost}}</td>
+          <td>
+            <a href="/shop/cart-delete/{{cart.id}}/" class="btn btn-danger" onclick="return confirm('Are you sure to Remove')">Delete</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+</div>
+{% endblock %}

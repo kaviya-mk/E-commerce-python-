@@ -1,0 +1,31 @@
+{% extends "layout/index.html" %}
+
+{% block title %} Registeration form {% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-3">
+    <h1>Favourites</h1>
+    <hr>            
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Image</th>
+          <th>Product name</th>
+          <th>Price</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for fav in favourites %}
+        <tr>
+          <td><img src="{{fav.product.product_image.url}}" alt="" width="100px"></td>
+          <td>{{fav.product.name}}</td>
+          <td>{{fav.product.sell_price}}</td>
+          <td>
+            <a href="/shop/fav-delete/{{fav.id}}/" class="btn btn-danger" onclick="return confirm('Are you sure to Remove')">Delete</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+</div>
+{% endblock %}

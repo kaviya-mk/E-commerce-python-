@@ -1,0 +1,15 @@
+{% extends "layout/index.html" %}
+
+{% block title %} Registeration form {% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-3">
+<h1>Registeration Form</h1>
+<form action="/auth/register/" method="post">
+{% csrf_token %}
+{{ form.as_p}}
+<input type="submit" class="btn btn-primary">
+</form>
+</div>
+{% endblock %}
+
